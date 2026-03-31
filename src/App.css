@@ -1,13 +1,26 @@
-body {
+/* =========================================
+   1. RESET & GLOBAL STYLES
+   ========================================= */
+* {
+  box-sizing: border-box;
   margin: 0;
+  padding: 0;
+}
+
+body {
   font-family: 'Poppins', sans-serif;
   background: radial-gradient(circle at top, #1a012b, #0a0014);
   color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
 .app {
   text-align: center;
-  padding: 40px;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 h1 {
@@ -15,20 +28,24 @@ h1 {
   background: linear-gradient(90deg, #c084fc, #9333ea);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
 }
 
 .subtitle {
   color: #c4b5fd;
   margin-bottom: 40px;
+  font-size: 16px;
 }
 
-/* FORM */
+/* =========================================
+   2. FORM CONTAINER
+   ========================================= */
 .form {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  width: 100%;
   max-width: 420px;
-  margin: auto;
   padding: 30px;
 
   background: rgba(255, 255, 255, 0.05);
@@ -37,25 +54,48 @@ h1 {
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* INPUT */
-input {
-  padding: 12px;
-  border-radius: 10px;
-  border: none;
-  outline: none;
-  background: rgba(255,255,255,0.08);
-  color: white;
+/* =========================================
+   3. INPUTS & DROPDOWN HEADER
+   ========================================= */
+input, .dropdown-header, button {
+  width: 100%;
+  font-family: inherit;
+  font-size: 16px;
 }
 
-/* DROPDOWN */
+input, .dropdown-header {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid transparent; /* Keeps layout stable on focus */
+  outline: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+/* Hover & Focus Effects for Inputs */
+input:hover, .dropdown-header:hover {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 10px rgba(192, 132, 252, 0.2);
+  transform: translateY(-2px);
+}
+
+input:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid #c084fc;
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   4. DROPDOWN LIST
+   ========================================= */
 .dropdown {
   position: relative;
+  text-align: left;
 }
 
 .dropdown-header {
-  padding: 12px;
-  border-radius: 10px;
-  background: rgba(255,255,255,0.08);
   cursor: pointer;
 }
 
@@ -69,23 +109,75 @@ input {
   background: rgba(20, 0, 40, 0.95);
   border-radius: 10px;
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 
   z-index: 10;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
 }
 
 .dropdown-item {
-  padding: 10px;
+  padding: 12px 14px;
   cursor: pointer;
+  transition: background 0.2s;
 }
 
 .dropdown-item:hover {
   background: rgba(168, 85, 247, 0.3);
 }
 
-/* BUTTON */
+/* =========================================
+   5. FILE UPLOAD BOX
+   ========================================= */
+.file-upload-wrapper {
+  width: 100%;
+}
+
+.file-upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 25px 15px;
+  
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px dashed rgba(192, 132, 252, 0.5);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #c4b5fd;
+  text-align: center;
+}
+
+.file-upload-label:hover {
+  background: rgba(168, 85, 247, 0.15);
+  border-color: #c084fc;
+}
+
+.upload-icon {
+  width: 36px;
+  height: 36px;
+  fill: #c084fc;
+  transition: transform 0.3s ease;
+}
+
+.file-upload-label:hover .upload-icon {
+  transform: translateY(-4px);
+}
+
+.file-name {
+  font-size: 14px;
+  font-weight: 500;
+  word-break: break-all;
+}
+
+/* =========================================
+   6. SUBMIT BUTTON (Glow & Shine Animations)
+   ========================================= */
 button {
-  padding: 12px;
+  position: relative;
+  overflow: hidden;
+  padding: 14px;
   border-radius: 10px;
   border: none;
   cursor: pointer;
@@ -93,15 +185,36 @@ button {
 
   background: linear-gradient(90deg, #9333ea, #c084fc);
   color: white;
-  transition: 0.3s;
+  transition: transform 0.3s ease;
+  
+  animation: pulseGlow 2s infinite alternate; 
+  z-index: 1;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transform: skewX(-25deg);
+  z-index: -1;
 }
 
 button:hover {
   transform: scale(1.05);
-  box-shadow: 0 0 15px #a855f7;
+  animation: fastHoverGlow 0.6s infinite alternate; 
 }
 
-/* LOADER */
+button:hover::before {
+  animation: shineWave 1s infinite;
+}
+
+/* =========================================
+   7. LOADER & SPINNER
+   ========================================= */
 .loader {
   display: flex;
   justify-content: center;
@@ -111,41 +224,217 @@ button:hover {
 .spinner {
   width: 40px;
   height: 40px;
-  border: 4px solid rgba(255,255,255,0.2);
+  border: 4px solid rgba(255, 255, 255, 0.2);
   border-top: 4px solid #c084fc;
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
 
+/* =========================================
+   8. PREMIUM SUCCESS SCREEN
+   ========================================= */
+.success-card {
+  margin: 20px auto;
+  padding: 40px 30px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 420px;
+  
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(192, 132, 252, 0.2);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(192, 132, 252, 0.05);
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.success-icon-wrapper {
+  width: 70px;
+  height: 70px;
+  background: rgba(168, 85, 247, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.5);
+  border: 2px solid #c084fc;
+  animation: pulseGlow 2s infinite alternate;
+}
+
+.success-icon {
+  width: 40px;
+  height: 40px;
+  color: #c084fc;
+}
+
+.success-title {
+  font-size: 24px;
+  margin: 0;
+  background: linear-gradient(90deg, #e9d5ff, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+.details-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.detail-label {
+  color: #a78bfa;
+  font-size: 14px;
+}
+
+.detail-value {
+  color: white;
+  font-weight: 500;
+  font-size: 14px;
+  text-align: right;
+}
+
+.highlight-text {
+  color: #fff;
+  background: linear-gradient(90deg, #9333ea, #c084fc);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.4);
+}
+
+/* =========================================
+   9. ALL ANIMATION KEYFRAMES
+   ========================================= */
 @keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
-/* SUCCESS */
-.success {
-  margin-top: 30px;
-  padding: 30px;
-  border-radius: 16px;
-
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 5px rgba(168, 85, 247, 0.4); transform: scale(1); }
+  100% { box-shadow: 0 0 18px rgba(192, 132, 252, 0.8); transform: scale(1.02); }
 }
 
-/* MOBILE */
+@keyframes fastHoverGlow {
+  0% { box-shadow: 0 0 20px #c084fc; }
+  100% { box-shadow: 0 0 35px #9333ea, 0 0 15px rgba(255, 255, 255, 0.5); }
+}
+
+@keyframes shineWave {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+/* =========================================
+   10. MOBILE RESPONSIVE TWEAKS
+   ========================================= */
 @media (max-width: 600px) {
   .app {
-    padding: 20px;
+    padding: 30px 15px;
   }
-
   h1 {
     font-size: 32px;
   }
-
-  .form {
-    width: 100%;
-    padding: 20px;
+  .subtitle {
+    font-size: 14px;
+    margin-bottom: 30px;
   }
+  .form {
+    padding: 24px 20px;
+    gap: 15px;
+  }
+}
+
+
+/* =========================================
+   11. SUCCESS SCREEN BUTTON LAYOUT
+   ========================================= */
+
+.button-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+/* Secondary Button Style (Outline) */
+.download-btn {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #c084fc;
+  background: rgba(192, 132, 252, 0.1);
+  color: #e9d5ff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  /* Remove normal glow animation for secondary button */
+  animation: none; 
+}
+
+.download-btn:hover {
+  background: rgba(192, 132, 252, 0.25);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   12. FULLSCREEN PRELOADER STYLES
+   ========================================= */
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at center, #1a012b, #0a0014);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999; /* Ensures it stays on top of everything */
+  gap: 25px;
+}
+
+/* Glowing Neon Spinner */
+.preloader-spinner {
+  width: 65px;
+  height: 65px;
+  border: 4px solid rgba(140, 82, 255, 0.15); /* Soft transparent ring */
+  border-top: 4px solid #8900af; /* Deep bright purple */
+  border-radius: 50%;
+  box-shadow: 0 0 25px rgba(137, 0, 175, 0.6);
+}
+
+/* Pulsing Text */
+.preloader-text {
+  color: #8C52FF; 
+  font-size: 16px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin: 0;
+  text-shadow: 0 0 10px rgba(140, 82, 255, 0.5);
 }
