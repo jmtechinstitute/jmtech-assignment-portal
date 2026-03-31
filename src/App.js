@@ -8,11 +8,11 @@ function App() {
   const [submittedData, setSubmittedData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Time-a 1 second (1000ms) ku mathiyachu
+  // Time-a 1.5 seconds (1500ms) ku mathiyachu
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 1000);
+    }, 1500);
     return () => clearTimeout(timer);
   }, []);
 
@@ -30,7 +30,7 @@ function App() {
             <motion.div
               className="preloader-spinner"
               animate={{ rotate: 360 }}
-              exit={{ scale: 50, opacity: 0, borderWidth: "2px" }} // Ithu thaan antha Portal effect! (Ring zoom aagi veliya pogum)
+              exit={{ scale: 50, opacity: 0, borderWidth: "2px" }} // Portal zoom effect
               transition={{ duration: 0.8, ease: "easeInOut" }}
             />
             <motion.h2
